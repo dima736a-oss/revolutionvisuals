@@ -13,6 +13,7 @@ public class RevolutionVisuals implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        TargetHud.register();
         OPEN_MENU = KeyBindingHelper.registerKeyBinding(
             new KeyBinding(
                 "key.revolutionvisuals.menu",
