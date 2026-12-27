@@ -1,4 +1,3 @@
-
 package com.revolution.visuals;
 
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -12,26 +11,24 @@ public class VisualModules {
 
     public static void register() {
 
-        // Custom Crosshair
+        // CUSTOM CROSSHAIR
         HudRenderCallback.EVENT.register((context, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
 
             if (!VisualSettings.customCrosshair ||
                 client.player == null) return;
 
+            if (client.options.getPerspective().isFirstPerson() == false) {
+                return;
+            }
+
             int centerX = client.getWindow().getScaledWidth() / 2;
             int centerY = client.getWindow().getScaledHeight() / 2;
-
             int color = VisualSettings.hudColor;
 
-            // Центральная точка
-            context.fill(
-                centerX - 1, centerY - 1,
-                centerX + 2, centerY + 2,
-                color
-            );
+            context.fill(centerX - 1, centerY - 1,
+                centerX + 2, centerY + 2, color);
 
-            // Четыре стороны прицела
             context.fill(centerX - 7, centerY - 1,
                 centerX - 3, centerY + 1, color);
 
@@ -45,14 +42,16 @@ public class VisualModules {
                 centerX + 1, centerY + 7, color);
         });
 
-        // Fullbright
+        // FULLBRIGHT
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.options == null) return;
 
             boolean enabled = VisualSettings.fullbright;
 
             if (enabled && !wasFullbright) {
-                previousGamma = client.options.getGamma().getValue();
+                previousGamma =
+                    client.options.getGamma().getValue();
+
                 client.options.getGamma().setValue(1.0);
                 wasFullbright = true;
             }
