@@ -20,6 +20,7 @@ public class RevolutionVisuals implements ClientModInitializer {
 
         // Запускаем Target HUD
         TargetHud.register();
+        InfoHud.register();
 
         // Кнопка открытия меню
         OPEN_MENU = KeyBindingHelper.registerKeyBinding(
