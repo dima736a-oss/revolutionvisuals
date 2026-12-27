@@ -2,6 +2,7 @@ package com.revolution.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.client.MinecraftClient;
@@ -13,7 +14,14 @@ public class RevolutionVisuals implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+
+        // Загружаем настройки
+        VisualSettings.load();
+
+        // Запускаем Target HUD
         TargetHud.register();
+
+        // Кнопка открытия меню
         OPEN_MENU = KeyBindingHelper.registerKeyBinding(
             new KeyBinding(
                 "key.revolutionvisuals.menu",
@@ -23,7 +31,7 @@ public class RevolutionVisuals implements ClientModInitializer {
             )
         );
 
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> {
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.wasPressed()) {
                 client.setScreen(new VisualsScreen());
             }
