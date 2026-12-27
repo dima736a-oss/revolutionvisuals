@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "revolutionvisuals",
+  "version": "${version}",
+  "name": "Revolution Visuals",
+  "description": "Custom visual mod for Minecraft",
+  "authors": ["Revolution"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.revolution.visuals.RevolutionVisuals"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
