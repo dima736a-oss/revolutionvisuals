@@ -14,16 +14,28 @@ public class VisualSettings {
     private static final File CONFIG =
         new File("config/revolution-visuals.json");
 
+    // Visuals
     public static boolean targetHud = true;
     public static boolean playerEsp = false;
     public static boolean animations = true;
 
+    // Target HUD
     public static boolean showName = true;
     public static boolean showHealth = true;
     public static boolean showHealthBar = true;
 
+    // Theme
     public static boolean darkTheme = true;
     public static int hudColor = 0xFFAA55FF;
+
+    // HUD Editor
+    public static int hudX = 20;
+    public static int hudY = 40;
+    public static float hudScale = 1.0f;
+
+    // Interface
+    public static boolean menuAnimations = true;
+    public static boolean showWatermark = true;
 
     public static void save() {
         try {
@@ -40,19 +52,26 @@ public class VisualSettings {
         if (!CONFIG.exists()) return;
 
         try (FileReader reader = new FileReader(CONFIG)) {
-            SettingsData data =
-                GSON.fromJson(reader, SettingsData.class);
+            SettingsData d = GSON.fromJson(reader, SettingsData.class);
+            if (d == null) return;
 
-            if (data == null) return;
+            targetHud = d.targetHud;
+            playerEsp = d.playerEsp;
+            animations = d.animations;
 
-            targetHud = data.targetHud;
-            playerEsp = data.playerEsp;
-            animations = data.animations;
-            showName = data.showName;
-            showHealth = data.showHealth;
-            showHealthBar = data.showHealthBar;
-            darkTheme = data.darkTheme;
-            hudColor = data.hudColor;
+            showName = d.showName;
+            showHealth = d.showHealth;
+            showHealthBar = d.showHealthBar;
+
+            darkTheme = d.darkTheme;
+            hudColor = d.hudColor;
+
+            hudX = d.hudX;
+            hudY = d.hudY;
+            hudScale = d.hudScale;
+
+            menuAnimations = d.menuAnimations;
+            showWatermark = d.showWatermark;
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -63,10 +82,19 @@ public class VisualSettings {
         boolean targetHud = VisualSettings.targetHud;
         boolean playerEsp = VisualSettings.playerEsp;
         boolean animations = VisualSettings.animations;
+
         boolean showName = VisualSettings.showName;
         boolean showHealth = VisualSettings.showHealth;
         boolean showHealthBar = VisualSettings.showHealthBar;
+
         boolean darkTheme = VisualSettings.darkTheme;
         int hudColor = VisualSettings.hudColor;
+
+        int hudX = VisualSettings.hudX;
+        int hudY = VisualSettings.hudY;
+        float hudScale = VisualSettings.hudScale;
+
+        boolean menuAnimations = VisualSettings.menuAnimations;
+        boolean showWatermark = VisualSettings.showWatermark;
     }
 }
