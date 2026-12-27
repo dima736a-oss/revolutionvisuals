@@ -1,3 +1,4 @@
+
 package com.revolution.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -15,15 +16,16 @@ public class RevolutionVisuals implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        // Загружаем настройки
+        // Load settings
         VisualSettings.load();
 
-        // Запускаем Target HUD
+        // Register HUD modules
         TargetHud.register();
         InfoHud.register();
         CombatHud.register();
+        VisualModules.register();
 
-        // Кнопка открытия меню
+        // Register menu key
         OPEN_MENU = KeyBindingHelper.registerKeyBinding(
             new KeyBinding(
                 "key.revolutionvisuals.menu",
@@ -33,6 +35,7 @@ public class RevolutionVisuals implements ClientModInitializer {
             )
         );
 
+        // Open menu
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.wasPressed()) {
                 client.setScreen(new VisualsScreen());
