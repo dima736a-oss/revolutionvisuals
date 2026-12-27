@@ -7,10 +7,13 @@ import net.minecraft.text.Text;
 public class VisualsScreen extends Screen {
 
     private String category = "Visuals";
-
     private boolean targetHud = false;
     private boolean playerEsp = false;
     private boolean animations = true;
+
+    private boolean showHealth = true;
+    private boolean showName = true;
+    private boolean showHealthBar = true;
 
     public VisualsScreen() {
         super(Text.literal("Revolution Visuals"));
@@ -52,6 +55,12 @@ public class VisualsScreen extends Screen {
             drawToggle(context, "Animations", animations, x + 135, y + 145);
         }
 
+        if (category.equals("Combat")) {
+            drawToggle(context, "Show Health", showHealth, x + 135, y + 85);
+            drawToggle(context, "Show Name", showName, x + 135, y + 115);
+            drawToggle(context, "Health Bar", showHealthBar, x + 135, y + 145);
+        }
+
         super.render(context, mouseX, mouseY, delta);
     }
 
@@ -79,10 +88,20 @@ public class VisualsScreen extends Screen {
             else if (mouseY >= y + 129 && mouseY < y + 157) category = "Settings";
         }
 
-        if (category.equals("Visuals") && mouseX >= x + 280 && mouseX <= x + 330) {
-            if (mouseY >= y + 80 && mouseY <= y + 105) targetHud = !targetHud;
-            else if (mouseY >= y + 110 && mouseY <= y + 135) playerEsp = !playerEsp;
-            else if (mouseY >= y + 140 && mouseY <= y + 165) animations = !animations;
+        if (mouseX >= x + 280 && mouseX <= x + 330) {
+            int row = (int) ((mouseY - y - 80) / 30);
+
+            if (category.equals("Visuals")) {
+                if (row == 0) targetHud = !targetHud;
+                if (row == 1) playerEsp = !playerEsp;
+                if (row == 2) animations = !animations;
+            }
+
+            if (category.equals("Combat")) {
+                if (row == 0) showHealth = !showHealth;
+                if (row == 1) showName = !showName;
+                if (row == 2) showHealthBar = !showHealthBar;
+            }
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
