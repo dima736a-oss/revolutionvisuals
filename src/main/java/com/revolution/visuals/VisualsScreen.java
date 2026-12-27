@@ -8,6 +8,10 @@ public class VisualsScreen extends Screen {
 
     private String category = "Visuals";
 
+    private boolean targetHud = false;
+    private boolean playerEsp = false;
+    private boolean animations = true;
+
     public VisualsScreen() {
         super(Text.literal("Revolution Visuals"));
     }
@@ -25,42 +29,42 @@ public class VisualsScreen extends Screen {
         context.drawTextWithShadow(textRenderer,
                 "REVOLUTION VISUALS", x + 12, y + 13, 0xFFBB77FF);
 
-        String[] categories = {
-                "Combat", "Visuals", "HUD", "Settings"
-        };
+        String[] categories = {"Combat", "Visuals", "HUD", "Settings"};
 
         for (int i = 0; i < categories.length; i++) {
-            int color = category.equals(categories[i])
-                    ? 0xFFBB77FF : 0xFFFFFFFF;
-
             context.drawTextWithShadow(
                     textRenderer,
                     categories[i],
                     x + 15,
                     y + 55 + i * 28,
-                    color
+                    category.equals(categories[i]) ? 0xFFBB77FF : 0xFFFFFFFF
             );
         }
 
         context.fill(x + 115, y + 45, x + 116, y + 225, 0xFF444455);
 
-        context.drawTextWithShadow(
-                textRenderer,
-                category,
-                x + 135,
-                y + 55,
-                0xFFFFFFFF
-        );
+        context.drawTextWithShadow(textRenderer,
+                category, x + 135, y + 55, 0xFFFFFFFF);
 
-        context.drawTextWithShadow(
-                textRenderer,
-                "Welcome to Revolution Visuals",
-                x + 135,
-                y + 85,
-                0xFFAAAAAA
-        );
+        if (category.equals("Visuals")) {
+            drawToggle(context, "Target HUD", targetHud, x + 135, y + 85);
+            drawToggle(context, "Player ESP", playerEsp, x + 135, y + 115);
+            drawToggle(context, "Animations", animations, x + 135, y + 145);
+        }
 
         super.render(context, mouseX, mouseY, delta);
+    }
+
+    private void drawToggle(DrawContext context, String name,
+                            boolean enabled, int x, int y) {
+        context.drawTextWithShadow(textRenderer, name, x, y, 0xFFFFFFFF);
+
+        context.fill(x + 145, y - 3, x + 190, y + 13,
+                enabled ? 0xFF713DAB : 0xFF444444);
+
+        context.drawCenteredTextWithShadow(textRenderer,
+                enabled ? "ON" : "OFF",
+                x + 167, y, 0xFFFFFFFF);
     }
 
     @Override
@@ -69,10 +73,16 @@ public class VisualsScreen extends Screen {
         int y = height / 2 - 120;
 
         if (mouseX >= x && mouseX <= x + 105) {
-            if (mouseY >= y + 45 && mouseY <= y + 75) category = "Combat";
-            if (mouseY >= y + 73 && mouseY <= y + 103) category = "Visuals";
-            if (mouseY >= y + 101 && mouseY <= y + 131) category = "HUD";
-            if (mouseY >= y + 129 && mouseY <= y + 159) category = "Settings";
+            if (mouseY >= y + 45 && mouseY < y + 73) category = "Combat";
+            else if (mouseY >= y + 73 && mouseY < y + 101) category = "Visuals";
+            else if (mouseY >= y + 101 && mouseY < y + 129) category = "HUD";
+            else if (mouseY >= y + 129 && mouseY < y + 157) category = "Settings";
+        }
+
+        if (category.equals("Visuals") && mouseX >= x + 280 && mouseX <= x + 330) {
+            if (mouseY >= y + 80 && mouseY <= y + 105) targetHud = !targetHud;
+            else if (mouseY >= y + 110 && mouseY <= y + 135) playerEsp = !playerEsp;
+            else if (mouseY >= y + 140 && mouseY <= y + 165) animations = !animations;
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
